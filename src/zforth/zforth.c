@@ -704,18 +704,14 @@ static void do_prim(zf_ctx *ctx, zf_prim op, const char *input)
 			break;
 
 		case PRIM_TICK:
-			/* Compile next word */
-			if (COMPILING(ctx)) {
+			if (COMPILING(ctx) || !input) {
 				ctx->ip += dict_get_cell(ctx, ctx->ip, &d1);
 				trace(ctx, "%s/", op_name(ctx, d1));
 				zf_push(ctx, d1);
 			}
 			else {
-				if (input) {
-					if (find_word(ctx, input,&addr,&code)) zf_push(ctx, code);
-					else zf_abort(ctx, ZF_ABORT_NOT_A_WORD);
-				}
-				else ctx->input_state = ZF_INPUT_PASS_WORD;
+				if (find_word(ctx, input,&addr,&code)) zf_push(ctx, code);
+				else zf_abort(ctx, ZF_ABORT_NOT_A_WORD);
 			}
 					
 			break;
