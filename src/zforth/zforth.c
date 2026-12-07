@@ -868,8 +868,11 @@ static void handle_char(zf_ctx *ctx, char c)
 {
 	if(ctx->input_state == ZF_INPUT_PASS_CHAR) {
 
+		char cz[2];
+		cz[0] = c;
+		cz[1] = '\0';
 		ctx->input_state = ZF_INPUT_INTERPRET;
-		run(ctx, &c);
+		run(ctx, cz);
 
 	} else if(c != '\0' && !isspace(c)) {
 
